@@ -24,6 +24,11 @@ jobs:
           mkdir _site
           unzip -q site-v4.zip -d _site
           test "$(ls _site/v4/tiles | wc -l)" = "137"
+          echo "10e42b2fc791e4a31f1651370ca6a1cc4d923539bb761fbd282c39c6b999356d  site-v5a.zip" | sha256sum -c -
+          unzip -q site-v5a.zip -d _site
+          echo "fc9b0d85536ec2a9874048b6a1fbcf2c31f3ac55a8c5f360412fa4a6c0b597fe  site-v5b.zip" | sha256sum -c -
+          unzip -q site-v5b.zip -d _site
+          test "$(ls _site/v5/tiles | wc -l)" = "149"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
